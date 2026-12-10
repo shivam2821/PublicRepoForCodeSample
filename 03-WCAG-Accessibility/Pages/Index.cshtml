@@ -1,0 +1,49 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Accessible feedback form";
+}
+<main id="main-content" class="container">
+    <h1>Accessible feedback form</h1>
+    <p>Fields marked required must be completed. All fields have visible labels.</p>
+
+    @if (!string.IsNullOrWhiteSpace(Model.StatusMessage))
+    {
+        <div class="status" role="status" aria-live="polite">@Model.StatusMessage</div>
+    }
+
+    <div asp-validation-summary="All" class="validation-summary" role="alert"></div>
+
+    <form method="post" novalidate>
+        <div class="field">
+            <label asp-for="Input.Name">Full name <span aria-hidden="true">(required)</span></label>
+            <input asp-for="Input.Name" autocomplete="name" aria-describedby="name-hint" />
+            <small id="name-hint">Enter your first and last name.</small>
+            <span asp-validation-for="Input.Name" class="field-error"></span>
+        </div>
+
+        <div class="field">
+            <label asp-for="Input.Email">Email address <span aria-hidden="true">(required)</span></label>
+            <input asp-for="Input.Email" type="email" autocomplete="email" />
+            <span asp-validation-for="Input.Email" class="field-error"></span>
+        </div>
+
+        <fieldset class="field">
+            <legend>How was your experience?</legend>
+            <div><input asp-for="Input.Rating" type="radio" value="Great" id="rating-great" /> <label for="rating-great">Great</label></div>
+            <div><input asp-for="Input.Rating" type="radio" value="Okay" id="rating-okay" /> <label for="rating-okay">Okay</label></div>
+            <div><input asp-for="Input.Rating" type="radio" value="Needs improvement" id="rating-needs-work" /> <label for="rating-needs-work">Needs improvement</label></div>
+        </fieldset>
+
+        <div class="field">
+            <label asp-for="Input.Comments">Comments</label>
+            <textarea asp-for="Input.Comments" rows="5"></textarea>
+        </div>
+
+        <button type="submit">Submit feedback</button>
+    </form>
+</main>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

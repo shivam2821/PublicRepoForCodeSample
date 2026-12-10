@@ -1,9 +1,5 @@
 var builder = WebApplication.CreateBuilder(args);
-
-builder.Services.AddRazorPages(options =>
-{
-    options.Conventions.AddPageRoute("/Index", "");
-});
+builder.Services.AddRazorPages();
 
 var app = builder.Build();
 
@@ -20,4 +16,4 @@ app.MapRazorPages();
 
 app.Run();
 
-public partial class Program;
+public partial class Program { }

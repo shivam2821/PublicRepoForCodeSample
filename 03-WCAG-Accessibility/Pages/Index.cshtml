@@ -13,9 +13,13 @@
         <div class="status" role="status" aria-live="polite" tabindex="-1">@Model.StatusMessage</div>
     }
 
-    <div asp-validation-summary="All" class="validation-summary" role="alert" aria-labelledby="error-heading" tabindex="-1">
-        <h2 id="error-heading">There is a problem with your submission</h2>
-    </div>
+    @if (hasErrors)
+    {
+        <div class="validation-summary" role="alert" aria-labelledby="error-heading" tabindex="-1">
+            <h2 id="error-heading">There is a problem with your submission</h2>
+            <div asp-validation-summary="All"></div>
+        </div>
+    }
 
     <form method="post" aria-describedby="form-instructions">
         <div class="field">
@@ -54,10 +58,8 @@
 @section Scripts {
     <script>
         (() => {
-            const summary = document.querySelector('.validation-summary:not(:empty)');
-            if (summary && summary.querySelector('ul')) {
-                summary.focus();
-            }
+            const summary = document.querySelector('.validation-summary');
+            if (summary) summary.focus();
             const status = document.querySelector('[role="status"]');
             if (status) status.focus();
         })();

@@ -21,7 +21,7 @@ A runnable ASP.NET Core Razor Pages application demonstrating accessible form de
 ```bash
 cd 03-WCAG-Accessibility
 dotnet restore AccessibilityDemo.sln
-dotnet run --project AccessibilityDemo/AccessibilityDemo.csproj
+dotnet run --project AccessibilityDemo.csproj
 ```
 
 Use the local URL printed in the terminal.
@@ -29,7 +29,9 @@ Use the local URL printed in the terminal.
 ## Solution structure
 
 - `AccessibilityDemo.sln` — Visual Studio solution.
-- `AccessibilityDemo/` — ASP.NET Core Razor Pages application.
+- `AccessibilityDemo.csproj` — ASP.NET Core application project.
+- `Pages/` — Razor Pages, feedback form, and error page.
+- `wwwroot/css/site.css` — responsive styles and visible focus treatment.
 - `tests/` — Playwright browser tests with axe-core accessibility scans.
 
 ## What to try
@@ -48,19 +50,20 @@ Prerequisites: Node.js 20 or later.
 Start the application in one terminal:
 
 ```bash
-dotnet run --project AccessibilityDemo/AccessibilityDemo.csproj --urls http://127.0.0.1:5080
+cd 03-WCAG-Accessibility
+dotnet run --project AccessibilityDemo.csproj --urls http://127.0.0.1:5080
 ```
 
 In a second terminal:
 
 ```bash
-cd tests
+cd 03-WCAG-Accessibility/tests
 npm install
 npx playwright install chromium
 npm test
 ```
 
-The Playwright test uses axe-core against WCAG 2.1 A/AA rules and verifies basic form validation and successful submission. The first run downloads Chromium.
+The Playwright suite uses axe-core against WCAG 2.1 A/AA rules and verifies basic form validation and successful submission. The first run downloads Chromium.
 
 ## JAWS manual test
 

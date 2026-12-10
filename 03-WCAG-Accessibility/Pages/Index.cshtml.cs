@@ -2,6 +2,8 @@ using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
+namespace AccessibilityDemo.Pages;
+
 public class IndexModel : PageModel
 {
     [BindProperty]
@@ -36,6 +38,7 @@ public class IndexModel : PageModel
         public string Email { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "Choose an experience rating.")]
+        [RegularExpression("^(Great|Okay|Needs improvement)$", ErrorMessage = "Choose one of the listed experience ratings.")]
         public string Rating { get; set; } = string.Empty;
 
         [StringLength(1000, ErrorMessage = "Comments must be 1,000 characters or fewer.")]

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration>Debug</Configuration>
+    <Platform>AnyCPU</Platform>
+    <ProjectGuid>{6D6A8A1B-9B6A-4A22-9D1D-4F72F9C5B321}</ProjectGuid>
+    <OutputType>Report</OutputType>
+    <RootNamespace>SalesPerformance</RootNamespace>
+    <AssemblyName>SalesPerformance</AssemblyName>
+    <TargetServerVersion>SQLServer2019</TargetServerVersion>
+    <TargetServerURL>http://localhost/ReportServer</TargetServerURL>
+    <TargetFolder>SalesPerformance</TargetFolder>
+    <OverwriteDatasets>true</OverwriteDatasets>
+    <OverwriteDataSources>true</OverwriteDataSources>
+  </PropertyGroup>
+  <ItemGroup>
+    <DataSource Include="DataSources\SalesDemoDS.rds" />
+    <Report Include="Reports\SalesPerformance.rdl" />
+  </ItemGroup>
+  <Import Project="$(MSBuildExtensionsPath)\Reporting Services\Microsoft.ReportingServices.MSBuild.targets" />
+</Project>

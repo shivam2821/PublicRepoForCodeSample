@@ -1,43 +1,50 @@
 @page
-@model IndexModel
+@model AccessibilityDemo.Pages.IndexModel
 @{
     ViewData["Title"] = "Accessible feedback form";
+    var hasErrors = !ViewData.ModelState.IsValid;
 }
 <main id="main-content" class="container">
     <h1>Accessible feedback form</h1>
-    <p>Fields marked required must be completed. All fields have visible labels.</p>
+    <p id="form-instructions">Fields marked <span aria-hidden="true">*</span> are required.</p>
 
     @if (!string.IsNullOrWhiteSpace(Model.StatusMessage))
     {
-        <div class="status" role="status" aria-live="polite">@Model.StatusMessage</div>
+        <div class="status" role="status" aria-live="polite" tabindex="-1">@Model.StatusMessage</div>
     }
 
-    <div asp-validation-summary="All" class="validation-summary" role="alert"></div>
+    <div asp-validation-summary="All" class="validation-summary" role="alert" aria-labelledby="error-heading" tabindex="-1">
+        <h2 id="error-heading">There is a problem with your submission</h2>
+    </div>
 
-    <form method="post" novalidate>
+    <form method="post" aria-describedby="form-instructions">
         <div class="field">
-            <label asp-for="Input.Name">Full name <span aria-hidden="true">(required)</span></label>
-            <input asp-for="Input.Name" autocomplete="name" aria-describedby="name-hint" />
+            <label asp-for="Input.Name">Full name <span aria-hidden="true">*</span></label>
+            <input asp-for="Input.Name" autocomplete="name" required aria-describedby="name-hint name-error" />
             <small id="name-hint">Enter your first and last name.</small>
-            <span asp-validation-for="Input.Name" class="field-error"></span>
+            <span id="name-error" asp-validation-for="Input.Name" class="field-error"></span>
         </div>
 
         <div class="field">
-            <label asp-for="Input.Email">Email address <span aria-hidden="true">(required)</span></label>
-            <input asp-for="Input.Email" type="email" autocomplete="email" />
-            <span asp-validation-for="Input.Email" class="field-error"></span>
+            <label asp-for="Input.Email">Email address <span aria-hidden="true">*</span></label>
+            <input asp-for="Input.Email" type="email" autocomplete="email" required aria-describedby="email-error" />
+            <span id="email-error" asp-validation-for="Input.Email" class="field-error"></span>
         </div>
 
         <fieldset class="field">
-            <legend>How was your experience?</legend>
-            <div><input asp-for="Input.Rating" type="radio" value="Great" id="rating-great" /> <label for="rating-great">Great</label></div>
-            <div><input asp-for="Input.Rating" type="radio" value="Okay" id="rating-okay" /> <label for="rating-okay">Okay</label></div>
-            <div><input asp-for="Input.Rating" type="radio" value="Needs improvement" id="rating-needs-work" /> <label for="rating-needs-work">Needs improvement</label></div>
+            <legend>How was your experience? <span aria-hidden="true">*</span></legend>
+            <p id="rating-hint">Choose one option.</p>
+            <div class="choice"><input asp-for="Input.Rating" type="radio" value="Great" id="rating-great" required aria-describedby="rating-hint rating-error" /> <label for="rating-great">Great</label></div>
+            <div class="choice"><input asp-for="Input.Rating" type="radio" value="Okay" id="rating-okay" aria-describedby="rating-hint rating-error" /> <label for="rating-okay">Okay</label></div>
+            <div class="choice"><input asp-for="Input.Rating" type="radio" value="Needs improvement" id="rating-needs-work" aria-describedby="rating-hint rating-error" /> <label for="rating-needs-work">Needs improvement</label></div>
+            <span id="rating-error" asp-validation-for="Input.Rating" class="field-error"></span>
         </fieldset>
 
         <div class="field">
-            <label asp-for="Input.Comments">Comments</label>
-            <textarea asp-for="Input.Comments" rows="5"></textarea>
+            <label asp-for="Input.Comments">Comments (optional)</label>
+            <textarea asp-for="Input.Comments" rows="5" maxlength="1000" aria-describedby="comments-hint comments-error"></textarea>
+            <small id="comments-hint">Do not include sensitive or confidential information. Maximum 1,000 characters.</small>
+            <span id="comments-error" asp-validation-for="Input.Comments" class="field-error"></span>
         </div>
 
         <button type="submit">Submit feedback</button>
@@ -45,5 +52,14 @@
 </main>
 
 @section Scripts {
-    <partial name="_ValidationScriptsPartial" />
+    <script>
+        (() => {
+            const summary = document.querySelector('.validation-summary:not(:empty)');
+            if (summary && summary.querySelector('ul')) {
+                summary.focus();
+            }
+            const status = document.querySelector('[role="status"]');
+            if (status) status.focus();
+        })();
+    </script>
 }
